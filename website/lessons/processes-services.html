@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05. Linux Processes and Services | Linux Academy</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f9;color:#222;line-height:1.7;margin:0}
+header{background:#172554;color:white;padding:25px;text-align:center}
+main{max-width:900px;margin:25px auto;padding:25px;background:white;border-radius:10px}
+h2{color:#1d4ed8;margin-top:30px}
+pre{background:#111827;color:#d1fae5;padding:16px;border-radius:8px;overflow-x:auto;white-space:pre-wrap}
+a{color:#2563eb}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+<header><h1>05. Linux Processes and Services</h1><p>Understand running programs, process IDs, background jobs and systemd services.</p></header>
+<main>
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+<h2>What is a process?</h2><p>A process is a running instance of a program. Each process has a process ID (PID).</p><pre>ps
+ps aux
+ps -ef
+top
+htop</pre><h2>Managing processes</h2><p>You can inspect processes and send signals to control them. Always identify the correct process before stopping it.</p><pre>pgrep nginx
+kill PID
+kill -15 PID
+kill -9 PID
+jobs
+sleep 100 &amp;
+fg</pre><h2>Managing services with systemd</h2><p>systemctl is used to inspect and manage services on systems using systemd.</p><pre>systemctl status ssh
+sudo systemctl start ssh
+sudo systemctl stop ssh
+sudo systemctl restart ssh
+sudo systemctl enable ssh
+systemctl list-units --type=service</pre>
+<h2>Practical Lab</h2>
+<p>Run these commands in your Ubuntu terminal. Read each command before executing it.</p>
+<pre>sleep 300 &amp;
+echo $!
+ps -ef | grep sleep
+jobs
+kill %1</pre>
+<h2>Interview Questions</h2>
+<ol><li>What is a process?</li><li>What is a PID?</li><li>What is the difference between a process and a service?</li><li>What does systemctl enable do?</li><li>What is the difference between kill and kill -9?</li></ol>
+<h2>Lesson Summary</h2>
+<p>You have studied Linux Processes and Services. Practise the commands in a safe lab environment before using them on production systems.</p>
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+</main>
+<footer>Linux Academy | Learn Linux Step by Step</footer>
+</body>
+</html>

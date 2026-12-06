@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>09. SSH Key Authentication | Linux Academy</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f9;color:#222;line-height:1.7;margin:0}
+header{background:#172554;color:white;padding:25px;text-align:center}
+main{max-width:900px;margin:25px auto;padding:25px;background:white;border-radius:10px}
+h2{color:#1d4ed8;margin-top:30px}
+pre{background:#111827;color:#d1fae5;padding:16px;border-radius:8px;overflow-x:auto;white-space:pre-wrap}
+a{color:#2563eb}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+<header><h1>09. SSH Key Authentication</h1><p>Use public and private keys to authenticate to Linux servers without repeatedly entering account passwords.</p></header>
+<main>
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+<h2>Public and private keys</h2><p>The private key stays with you. The public key is placed in the remote account&#x27;s authorized_keys file.</p><pre>ssh-keygen -t ed25519 -C &quot;linux-lab&quot;
+ls -l ~/.ssh</pre><h2>Install your public key</h2><p>ssh-copy-id adds your public key to the remote account, if password login is available.</p><pre>ssh-copy-id username@server-ip
+ssh username@server-ip</pre><h2>Key file permissions</h2><p>Private keys must be protected. Loose permissions can cause SSH to reject a private key.</p><pre>chmod 700 ~/.ssh
+chmod 600 ~/.ssh/id_ed25519
+chmod 644 ~/.ssh/id_ed25519.pub
+chmod 600 ~/.ssh/authorized_keys</pre>
+<h2>Practical Lab</h2>
+<p>Run these commands in your Ubuntu terminal. Read each command before executing it.</p>
+<pre>ssh-keygen -t ed25519 -C &quot;linux-academy-lab&quot;
+ls -l ~/.ssh
+cat ~/.ssh/id_ed25519.pub</pre>
+<h2>Interview Questions</h2>
+<ol><li>What is a public key?</li><li>Where should the private key be stored?</li><li>What is authorized_keys?</li><li>Why is chmod 600 used on a private key?</li><li>What does ssh-copy-id do?</li></ol>
+<h2>Lesson Summary</h2>
+<p>You have studied SSH Key Authentication. Practise the commands in a safe lab environment before using them on production systems.</p>
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+</main>
+<footer>Linux Academy | Learn Linux Step by Step</footer>
+</body>
+</html>

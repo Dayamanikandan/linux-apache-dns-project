@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04. Linux Package Management | Linux Academy</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f9;color:#222;line-height:1.7;margin:0}
+header{background:#172554;color:white;padding:25px;text-align:center}
+main{max-width:900px;margin:25px auto;padding:25px;background:white;border-radius:10px}
+h2{color:#1d4ed8;margin-top:30px}
+pre{background:#111827;color:#d1fae5;padding:16px;border-radius:8px;overflow-x:auto;white-space:pre-wrap}
+a{color:#2563eb}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+<header><h1>04. Linux Package Management</h1><p>Learn how to install, update, remove and manage software on Ubuntu Linux.</p></header>
+<main>
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+<h2>What is package management?</h2><p>A package manager installs and maintains software. Ubuntu uses APT to work with software repositories and DEB packages.</p><pre>apt --version
+sudo apt update
+sudo apt upgrade</pre><h2>APT commands</h2><p>APT downloads and installs packages together with their required dependencies.</p><pre>sudo apt install nginx
+apt search nginx
+apt show nginx
+sudo apt remove nginx
+sudo apt autoremove</pre><h2>DPKG and repositories</h2><p>dpkg works directly with DEB package files. Repositories are software sources configured on your system.</p><pre>dpkg -l
+ dpkg -L nginx
+sudo dpkg -i package.deb
+sudo apt install -f
+cat /etc/apt/sources.list</pre>
+<h2>Practical Lab</h2>
+<p>Run these commands in your Ubuntu terminal. Read each command before executing it.</p>
+<pre>sudo apt update
+apt search tree
+sudo apt install tree
+tree --version
+sudo apt remove tree</pre>
+<h2>Interview Questions</h2>
+<ol><li>What is APT?</li><li>What is the difference between apt and dpkg?</li><li>What does apt update do?</li><li>What is a software repository?</li><li>What is the purpose of apt autoremove?</li></ol>
+<h2>Lesson Summary</h2>
+<p>You have studied Linux Package Management. Practise the commands in a safe lab environment before using them on production systems.</p>
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+</main>
+<footer>Linux Academy | Learn Linux Step by Step</footer>
+</body>
+</html>

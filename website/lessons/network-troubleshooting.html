@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12. Linux Network Troubleshooting | Linux Academy</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f9;color:#222;line-height:1.7;margin:0}
+header{background:#172554;color:white;padding:25px;text-align:center}
+main{max-width:900px;margin:25px auto;padding:25px;background:white;border-radius:10px}
+h2{color:#1d4ed8;margin-top:30px}
+pre{background:#111827;color:#d1fae5;padding:16px;border-radius:8px;overflow-x:auto;white-space:pre-wrap}
+a{color:#2563eb}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+<header><h1>12. Linux Network Troubleshooting</h1><p>Troubleshoot connectivity, routes, DNS, listening ports and network paths.</p></header>
+<main>
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+<h2>Test connectivity</h2><p>Start with the local network stack and then test a known reachable destination.</p><pre>ping -c 4 127.0.0.1
+ping -c 4 8.8.8.8
+ip addr
+ip route</pre><h2>Inspect ports and connections</h2><p>ss displays sockets and listening ports. Use it to find whether a service is listening.</p><pre>ss -tuln
+ss -tulnp
+ss -tan
+sudo lsof -i :80</pre><h2>Trace routes and troubleshoot DNS</h2><p>Traceroute tools show the path packets take. DNS tools help identify name-resolution problems.</p><pre>tracepath example.com
+traceroute example.com
+dig example.com
+nslookup example.com
+getent hosts example.com</pre>
+<h2>Practical Lab</h2>
+<p>Run these commands in your Ubuntu terminal. Read each command before executing it.</p>
+<pre>ip -br addr
+ip route
+ping -c 4 8.8.8.8
+ss -tuln
+getent hosts example.com</pre>
+<h2>Interview Questions</h2>
+<ol><li>What does ping test?</li><li>What does ss -tuln display?</li><li>What is traceroute used for?</li><li>How do you test DNS resolution?</li><li>What is the difference between a routing problem and a DNS problem?</li></ol>
+<h2>Lesson Summary</h2>
+<p>You have studied Linux Network Troubleshooting. Practise the commands in a safe lab environment before using them on production systems.</p>
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+</main>
+<footer>Linux Academy | Learn Linux Step by Step</footer>
+</body>
+</html>

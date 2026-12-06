@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Linux | Linux Academy</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #263248;
+    line-height: 1.8;
+}
+
+header {
+    background: #101d35;
+    color: white;
+    padding: 25px 8%;
+}
+
+header h1 {
+    color: #54c6eb;
+}
+
+nav {
+    background: #172b4d;
+    padding: 12px 8%;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.lesson {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+h2, h3 {
+    color: #0879a9;
+}
+
+code {
+    background: #e5eff8;
+    padding: 3px 7px;
+    border-radius: 4px;
+}
+
+pre {
+    background: #101d35;
+    color: #70e0a0;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.note {
+    background: #e0f2fe;
+    border-left: 4px solid #0879a9;
+    padding: 15px;
+}
+
+footer {
+    background: #101d35;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐧 Linux Academy</h1>
+    <p>Learn Linux from Basics to Advanced</p>
+</header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../index.html#lessons">All Lessons</a>
+</nav>
+
+<div class="container">
+
+<div class="lesson">
+    <h2>Lesson 01: Introduction to Linux</h2>
+    <p><strong>Level:</strong> Beginner</p>
+    <p><strong>Module:</strong> Linux Fundamentals</p>
+
+    <h3>1. What is Linux?</h3>
+
+    <p>
+    Linux is an open-source, Unix-like operating system.
+    It manages computer hardware and software resources
+    and provides an environment to run applications.
+    </p>
+
+    <p>
+    Linux is widely used in servers, cloud computing,
+    networking devices, supercomputers and embedded systems.
+    </p>
+
+    <h3>2. What is an Operating System?</h3>
+
+    <p>
+    An operating system (OS) is system software that
+    acts as an interface between computer hardware
+    and users or applications.
+    </p>
+
+    <p>Examples:</p>
+    <ul>
+        <li>Linux</li>
+        <li>Windows</li>
+        <li>macOS</li>
+        <li>Android</li>
+    </ul>
+
+    <h3>3. What is the Linux Kernel?</h3>
+
+    <p>
+    The kernel is the core component of Linux.
+    It manages communication between software
+    and hardware.
+    </p>
+
+    <p>Its responsibilities include:</p>
+    <ul>
+        <li>Process management</li>
+        <li>Memory management</li>
+        <li>Device management</li>
+        <li>File system management</li>
+        <li>Network management</li>
+    </ul>
+
+    <h3>4. What is a Linux Distribution?</h3>
+
+    <p>
+    A Linux distribution is an operating system
+    built using the Linux kernel along with
+    system utilities, applications and package managers.
+    </p>
+
+    <ul>
+        <li>Ubuntu</li>
+        <li>Debian</li>
+        <li>Red Hat Enterprise Linux (RHEL)</li>
+        <li>Fedora</li>
+        <li>Amazon Linux</li>
+        <li>Rocky Linux</li>
+    </ul>
+
+    <h3>5. What is a Shell?</h3>
+
+    <p>
+    A shell is a command-line interpreter.
+    It accepts commands from the user and
+    communicates with the operating system.
+    </p>
+
+    <p>Examples:</p>
+    <ul>
+        <li>Bash</li>
+        <li>Zsh</li>
+        <li>Fish</li>
+    </ul>
+
+    <h3>6. What is a Terminal?</h3>
+
+    <p>
+    A terminal is an application that provides
+    a text-based interface through which users
+    interact with a shell.
+    </p>
+
+    <div class="note">
+        <strong>Remember:</strong>
+        Terminal is where you enter commands.
+        Shell interprets and executes those commands.
+    </div>
+
+    <h3>7. Linux Architecture</h3>
+
+    <pre>
++---------------------------+
+|          User             |
++---------------------------+
+|      Applications         |
++---------------------------+
+|           Shell           |
++---------------------------+
+|          Kernel           |
++---------------------------+
+|         Hardware          |
++---------------------------+
+    </pre>
+
+    <h3>8. First Linux Commands</h3>
+
+    <p>Check your current username:</p>
+    <pre>whoami</pre>
+
+    <p>Display the current directory:</p>
+    <pre>pwd</pre>
+
+    <p>Display Linux version information:</p>
+    <pre>uname -a</pre>
+
+    <p>Display distribution information:</p>
+    <pre>cat /etc/os-release</pre>
+
+    <h3>9. Practical Exercise</h3>
+
+    <ol>
+        <li>Open your Ubuntu terminal.</li>
+        <li>Execute the whoami command.</li>
+        <li>Execute the pwd command.</li>
+        <li>Execute uname -a.</li>
+        <li>Identify your Linux distribution.</li>
+    </ol>
+
+    <h3>10. Interview Questions</h3>
+
+    <p><strong>Q1. What is Linux?</strong></p>
+    <p>Linux is an open-source, Unix-like operating system.</p>
+
+    <p><strong>Q2. What is a kernel?</strong></p>
+    <p>The kernel is the core component responsible for managing system resources and hardware.</p>
+
+    <p><strong>Q3. What is a shell?</strong></p>
+    <p>A shell is a command interpreter that accepts and executes user commands.</p>
+
+    <p><strong>Q4. What is the difference between Linux and Ubuntu?</strong></p>
+    <p>Linux refers to the kernel, while Ubuntu is a Linux distribution.</p>
+
+    <p><strong>Q5. Name some Linux distributions.</strong></p>
+    <p>Ubuntu, Debian, Fedora, RHEL and Amazon Linux.</p>
+
+</div>
+
+<div class="lesson">
+    <h2>Lesson Completed?</h2>
+    <p>Read the concepts, practise the commands and answer the interview questions.</p>
+    <a href="../index.html#lessons">← Back to all lessons</a>
+</div>
+
+</div>
+
+<footer>
+    <p>Linux Academy | Learn Linux. Practise Linux.</p>
+    <p>Hosted using Apache on Ubuntu Linux.</p>
+</footer>
+
+</body>
+</html>
+

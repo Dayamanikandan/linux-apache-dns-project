@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07. Linux Networking | Linux Academy</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f9;color:#222;line-height:1.7;margin:0}
+header{background:#172554;color:white;padding:25px;text-align:center}
+main{max-width:900px;margin:25px auto;padding:25px;background:white;border-radius:10px}
+h2{color:#1d4ed8;margin-top:30px}
+pre{background:#111827;color:#d1fae5;padding:16px;border-radius:8px;overflow-x:auto;white-space:pre-wrap}
+a{color:#2563eb}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+<header><h1>07. Linux Networking</h1><p>Learn IP addresses, network interfaces, gateways, DNS and routing on Linux.</p></header>
+<main>
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+<h2>Inspect network interfaces</h2><p>An interface connects Linux to a network. Use ip commands to inspect its configuration.</p><pre>ip addr
+ip link
+ip -br addr
+ip link show</pre><h2>Routing and gateways</h2><p>The routing table tells Linux where to send packets. The default route is normally used for destinations without a more specific route.</p><pre>ip route
+ip route get 8.8.8.8
+ip neigh</pre><h2>DNS and connectivity</h2><p>DNS resolves names into IP addresses. Test connectivity and name resolution separately.</p><pre>ping -c 4 8.8.8.8
+getent hosts example.com
+resolvectl status
+cat /etc/resolv.conf</pre>
+<h2>Practical Lab</h2>
+<p>Run these commands in your Ubuntu terminal. Read each command before executing it.</p>
+<pre>ip -br addr
+ip route
+ping -c 4 127.0.0.1
+getent hosts example.com</pre>
+<h2>Interview Questions</h2>
+<ol><li>What is an IP address?</li><li>What is a default gateway?</li><li>What is DNS?</li><li>What does ip route show?</li><li>What is the difference between pinging an IP and resolving a hostname?</li></ol>
+<h2>Lesson Summary</h2>
+<p>You have studied Linux Networking. Practise the commands in a safe lab environment before using them on production systems.</p>
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+</main>
+<footer>Linux Academy | Learn Linux Step by Step</footer>
+</body>
+</html>

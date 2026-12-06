@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 03 - Linux Users and Permissions</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f9;color:#222;line-height:1.7;margin:0}
+header{background:#172554;color:white;padding:25px;text-align:center}
+main{max-width:900px;margin:25px auto;padding:25px;background:white;border-radius:10px}
+h2{color:#1d4ed8;margin-top:30px}
+code{background:#e5e7eb;padding:3px 7px;border-radius:4px}
+pre{background:#111827;color:#d1fae5;padding:16px;border-radius:8px;overflow-x:auto}
+a{color:#2563eb}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Lesson 03: Linux Users and Permissions</h1>
+<p>Manage users, groups, ownership and file access</p>
+</header>
+
+<main>
+
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+
+<h2>1. What are Linux Users?</h2>
+<p>
+Linux is a multi-user operating system. Multiple users can access
+the same Linux system, and each user can have different permissions.
+</p>
+
+<p>Three common account types:</p>
+<ul>
+<li><b>Root user:</b> The administrator with full system privileges.</li>
+<li><b>Regular user:</b> A normal account for everyday work.</li>
+<li><b>System user:</b> An account used by services and applications.</li>
+</ul>
+
+<h2>2. Important User Commands</h2>
+
+<h3>Display Current User</h3>
+<pre>whoami</pre>
+
+<h3>Display User Information</h3>
+<pre>id</pre>
+
+<h3>List Logged-in Users</h3>
+<pre>who</pre>
+
+<h3>Create a User</h3>
+<pre>sudo adduser student</pre>
+
+<h3>Set or Change Password</h3>
+<pre>sudo passwd student</pre>
+
+<h3>Delete a User</h3>
+<pre>sudo userdel student</pre>
+
+<p>
+On Ubuntu, <code>adduser</code> is an interactive command that creates
+a user and usually prompts you to set a password. To remove a user's
+home directory as well, use <code>sudo userdel -r student</code>.
+</p>
+
+<h2>3. Linux Groups</h2>
+<p>
+A group is a collection of users. Groups make it easier to manage
+permissions for multiple users.
+</p>
+
+<h3>Create a Group</h3>
+<pre>sudo groupadd developers</pre>
+
+<h3>Add a User to a Group</h3>
+<pre>sudo usermod -aG developers student</pre>
+
+<h3>Display User Groups</h3>
+<pre>groups student</pre>
+
+<h3>Display Group Information</h3>
+<pre>getent group developers</pre>
+
+<h3>Delete a Group</h3>
+<pre>sudo groupdel developers</pre>
+
+<p>
+The <code>-aG</code> options add the user to an additional group
+without removing their existing supplementary group memberships.
+</p>
+
+<h2>4. Linux File Permissions</h2>
+<p>
+Linux permissions control who can read, write or execute a file.
+There are three permission categories:
+</p>
+
+<ul>
+<li><b>u</b> - User (owner)</li>
+<li><b>g</b> - Group</li>
+<li><b>o</b> - Others</li>
+</ul>
+
+<p>There are three basic permissions:</p>
+<ul>
+<li><b>r</b> - Read (4)</li>
+<li><b>w</b> - Write (2)</li>
+<li><b>x</b> - Execute (1)</li>
+</ul>
+
+<h2>5. Understanding Permission Output</h2>
+
+<pre>
+-rwxr-xr--
+</pre>
+
+<p>Breakdown:</p>
+<ul>
+<li><code>-</code> - Regular file</li>
+<li><code>rwx</code> - Owner can read, write and execute.</li>
+<li><code>r-x</code> - Group can read and execute.</li>
+<li><code>r--</code> - Others can only read.</li>
+</ul>
+
+<h2>6. chmod - Change Permissions</h2>
+
+<p>Symbolic method:</p>
+<pre>
+chmod u+x script.sh
+chmod g+w file.txt
+chmod o-r file.txt
+</pre>
+
+<p>Numeric method:</p>
+<pre>
+chmod 755 script.sh
+chmod 644 file.txt
+chmod 700 private.txt
+</pre>
+
+<p>Permission calculation:</p>
+<pre>
+r = 4
+w = 2
+x = 1
+
+7 = 4 + 2 + 1 = rwx
+5 = 4 + 0 + 1 = r-x
+4 = 4 + 0 + 0 = r--
+</pre>
+
+<p>
+Therefore, <code>chmod 755 script.sh</code> gives the owner
+read/write/execute permissions and gives the group and others
+read/execute permissions.
+</p>
+
+<h2>7. chown - Change Ownership</h2>
+
+<pre>
+sudo chown student file.txt
+sudo chown student:developers file.txt
+</pre>
+
+<p>Change the owner and group of a file.</p>
+
+<h2>8. chgrp - Change Group Ownership</h2>
+
+<pre>
+sudo chgrp developers file.txt
+</pre>
+
+<h2>9. Important User and Permission Files</h2>
+
+<ul>
+<li><code>/etc/passwd</code> - User account information.</li>
+<li><code>/etc/shadow</code> - Password hashes and password aging information.</li>
+<li><code>/etc/group</code> - Group information.</li>
+<li><code>/etc/gshadow</code> - Secure group account information.</li>
+</ul>
+
+<p>View user account information:</p>
+<pre>getent passwd student</pre>
+
+<p>Do not edit these account files directly unless you know the
+appropriate administrative procedure.</p>
+
+<h2>10. Practical Lab</h2>
+
+<p>Run these commands one by one in Ubuntu:</p>
+
+<pre>
+sudo adduser labuser
+sudo groupadd testers
+sudo usermod -aG testers labuser
+groups labuser
+
+mkdir ~/permission-lab
+cd ~/permission-lab
+touch test.txt
+
+sudo chown labuser:testers test.txt
+chmod 640 test.txt
+ls -l test.txt
+</pre>
+
+<p>Expected permission output should resemble:</p>
+<pre>-rw-r----- 1 labuser testers ... test.txt</pre>
+
+<p>
+The owner can read and write. The group can read.
+Others have no permissions.
+</p>
+
+<h2>11. Interview Questions</h2>
+
+<ol>
+<li>What is the root user in Linux?</li>
+<li>What is the difference between a user and a group?</li>
+<li>What does chmod 755 mean?</li>
+<li>What is the difference between chmod and chown?</li>
+<li>What is the purpose of /etc/passwd?</li>
+<li>What does the -aG option do in usermod?</li>
+<li>What is the difference between read, write and execute permissions?</li>
+</ol>
+
+<h2>12. Lesson Summary</h2>
+<p>
+You learned how to create and manage users, create groups,
+assign group memberships, change file permissions and manage ownership.
+</p>
+
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+
+</main>
+
+<footer>Linux Academy | Learn Linux Step by Step</footer>
+</body>
+</html>
+

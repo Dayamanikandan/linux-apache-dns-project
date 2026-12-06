@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 02 - Linux Filesystem Navigation</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    line-height: 1.7;
+    margin: 0;
+}
+header {
+    background: #172554;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+main {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+}
+h2 { color: #1d4ed8; margin-top: 30px; }
+code {
+    background: #e5e7eb;
+    padding: 3px 7px;
+    border-radius: 4px;
+}
+pre {
+    background: #111827;
+    color: #d1fae5;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+a { color: #2563eb; }
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Lesson 02: Linux Filesystem Navigation</h1>
+    <p>Learn how Linux organizes files and directories</p>
+</header>
+
+<main>
+
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+
+<h2>1. What is the Linux Filesystem?</h2>
+<p>
+Linux organizes files and directories in a hierarchical structure.
+Unlike Windows, Linux uses a single root directory represented by
+<code>/</code>.
+</p>
+
+<pre>
+/
+├── bin
+├── boot
+├── dev
+├── etc
+├── home
+├── lib
+├── media
+├── mnt
+├── opt
+├── proc
+├── root
+├── run
+├── sbin
+├── tmp
+├── usr
+└── var
+</pre>
+
+<h2>2. Important Linux Directories</h2>
+
+<ul>
+<li><code>/</code> - Root directory; the starting point of the filesystem.</li>
+<li><code>/home</code> - Personal directories of normal users.</li>
+<li><code>/root</code> - Home directory of the root administrator.</li>
+<li><code>/etc</code> - System configuration files.</li>
+<li><code>/var</code> - Variable data, including system logs.</li>
+<li><code>/tmp</code> - Temporary files.</li>
+<li><code>/usr</code> - Many user applications and shared files.</li>
+<li><code>/bin</code> - Essential user commands.</li>
+<li><code>/sbin</code> - System administration commands.</li>
+<li><code>/dev</code> - Device files.</li>
+<li><code>/proc</code> - Virtual filesystem containing process and kernel information.</li>
+<li><code>/sys</code> - Kernel and device information.</li>
+<li><code>/boot</code> - Files needed to boot Linux.</li>
+</ul>
+
+<h2>3. Navigation Commands</h2>
+
+<h3>pwd – Print Working Directory</h3>
+<p>Displays your current directory.</p>
+<pre>pwd</pre>
+
+<h3>ls – List Files</h3>
+<pre>
+ls
+ls -l
+ls -a
+ls -lh
+</pre>
+
+<ul>
+<li><code>ls</code> - Lists files and directories.</li>
+<li><code>ls -l</code> - Detailed listing.</li>
+<li><code>ls -a</code> - Includes hidden files.</li>
+<li><code>ls -lh</code> - Human-readable file sizes.</li>
+</ul>
+
+<h3>cd – Change Directory</h3>
+<pre>
+cd /home
+cd ..
+cd ~
+cd /
+</pre>
+
+<ul>
+<li><code>cd /home</code> - Opens /home.</li>
+<li><code>cd ..</code> - Moves one directory up.</li>
+<li><code>cd ~</code> - Opens your home directory.</li>
+<li><code>cd /</code> - Opens the root directory.</li>
+</ul>
+
+<h2>4. Absolute Path vs Relative Path</h2>
+
+<p><b>Absolute path:</b> Starts from the root directory.</p>
+<pre>cd /home/dayatamilselvan</pre>
+
+<p><b>Relative path:</b> Uses your current directory as the starting point.</p>
+<pre>cd Documents</pre>
+
+<h2>5. Creating Files and Directories</h2>
+
+<pre>
+mkdir linux-lab
+cd linux-lab
+touch file1.txt
+mkdir backups
+</pre>
+
+<ul>
+<li><code>mkdir</code> - Creates a directory.</li>
+<li><code>touch</code> - Creates an empty file if it does not exist.</li>
+</ul>
+
+<h2>6. Copy, Move and Delete</h2>
+
+<pre>
+cp file1.txt backups/
+mv file1.txt file2.txt
+rm file2.txt
+rmdir backups
+</pre>
+
+<ul>
+<li><code>cp</code> - Copies files.</li>
+<li><code>mv</code> - Moves or renames files.</li>
+<li><code>rm</code> - Removes files.</li>
+<li><code>rmdir</code> - Removes an empty directory.</li>
+</ul>
+
+<p><b>Warning:</b> Be careful with <code>rm</code>, especially <code>rm -r</code>.
+Deleted files may not be recoverable.</p>
+
+<h2>7. Viewing File Contents</h2>
+
+<pre>
+cat file1.txt
+less file1.txt
+head file1.txt
+tail file1.txt
+</pre>
+
+<ul>
+<li><code>cat</code> - Displays file contents.</li>
+<li><code>less</code> - Views long files page by page.</li>
+<li><code>head</code> - Displays the first 10 lines by default.</li>
+<li><code>tail</code> - Displays the last 10 lines by default.</li>
+</ul>
+
+<h2>8. Practical Lab</h2>
+
+<p>Complete these commands in your Ubuntu terminal:</p>
+
+<pre>
+mkdir ~/filesystem-lab
+cd ~/filesystem-lab
+mkdir documents backups
+touch documents/notes.txt
+echo "Learning Linux filesystem" > documents/notes.txt
+cat documents/notes.txt
+cp documents/notes.txt backups/
+mv backups/notes.txt backups/linux-notes.txt
+ls -R
+</pre>
+
+<p>Expected result: You should have a documents directory containing
+notes.txt and a backups directory containing linux-notes.txt.</p>
+
+<h2>9. Interview Questions</h2>
+
+<ol>
+<li>What is the root directory in Linux?</li>
+<li>What is the difference between /root and /home?</li>
+<li>What is the purpose of the /etc directory?</li>
+<li>What is the difference between absolute and relative paths?</li>
+<li>What is the difference between cp and mv?</li>
+<li>What does the command cd .. do?</li>
+</ol>
+
+<h2>10. Lesson Summary</h2>
+<p>
+You learned the Linux filesystem hierarchy, important directories,
+navigation commands, file operations and how to view file contents.
+</p>
+
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+
+</main>
+
+<footer>
+    Linux Academy | Learn Linux Step by Step
+</footer>
+
+</body>
+</html>
+

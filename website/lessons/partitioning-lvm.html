@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15. Linux Partitioning and LVM | Linux Academy</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f9;color:#222;line-height:1.7;margin:0}
+header{background:#172554;color:white;padding:25px;text-align:center}
+main{max-width:900px;margin:25px auto;padding:25px;background:white;border-radius:10px}
+h2{color:#1d4ed8;margin-top:30px}
+pre{background:#111827;color:#d1fae5;padding:16px;border-radius:8px;overflow-x:auto;white-space:pre-wrap}
+a{color:#2563eb}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+<header><h1>15. Linux Partitioning and LVM</h1><p>Understand disks, partitions, filesystems and Logical Volume Manager concepts.</p></header>
+<main>
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+<h2>Disks and partitions</h2><p>A disk can be divided into partitions. A filesystem is created on a partition or logical volume so files can be stored.</p><pre>lsblk
+sudo fdisk -l
+sudo parted -l
+blkid</pre><h2>Filesystems and mounting</h2><p>Common Linux filesystems include ext4 and XFS. Mounting makes a filesystem accessible through a directory.</p><pre>findmnt
+df -Th
+sudo mkdir -p /mnt/lab
+# Mount only a verified lab device:
+# sudo mount /dev/DEVICE /mnt/lab</pre><h2>LVM concepts</h2><p>LVM combines physical volumes into a volume group and allocates logical volumes from that group. These commands are for understanding; do not run them against a real disk without a planned lab device.</p><pre>pvs
+vgs
+lvs
+# Conceptual workflow:
+# pvcreate /dev/DEVICE
+# vgcreate vg_data /dev/DEVICE
+# lvcreate -L 2G -n lv_data vg_data</pre>
+<h2>Practical Lab</h2>
+<p>Run these commands in your Ubuntu terminal. Read each command before executing it.</p>
+<pre>lsblk
+sudo fdisk -l
+df -Th
+findmnt
+pvs
+vgs
+lvs</pre>
+<h2>Interview Questions</h2>
+<ol><li>What is a partition?</li><li>What is a filesystem?</li><li>What is a mount point?</li><li>What is LVM?</li><li>Explain PV, VG and LV.</li></ol>
+<h2>Lesson Summary</h2>
+<p>You have studied Linux Partitioning and LVM. Practise the commands in a safe lab environment before using them on production systems.</p>
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+</main>
+<footer>Linux Academy | Learn Linux Step by Step</footer>
+</body>
+</html>

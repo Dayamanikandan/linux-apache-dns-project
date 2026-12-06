@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>18. Linux Performance Monitoring | Linux Academy</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f9;color:#222;line-height:1.7;margin:0}
+header{background:#172554;color:white;padding:25px;text-align:center}
+main{max-width:900px;margin:25px auto;padding:25px;background:white;border-radius:10px}
+h2{color:#1d4ed8;margin-top:30px}
+pre{background:#111827;color:#d1fae5;padding:16px;border-radius:8px;overflow-x:auto;white-space:pre-wrap}
+a{color:#2563eb}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+<header><h1>18. Linux Performance Monitoring</h1><p>Monitor CPU, memory, disk and process performance using standard Linux tools.</p></header>
+<main>
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+<h2>CPU and process monitoring</h2><p>Use top to inspect processes and CPU activity. uptime shows load averages.</p><pre>top
+uptime
+ps aux --sort=-%cpu | head</pre><h2>Memory monitoring</h2><p>free displays memory and swap usage. /proc/meminfo provides detailed memory information.</p><pre>free -h
+cat /proc/meminfo
+vmstat 1 5</pre><h2>Disk and system activity</h2><p>Inspect filesystem usage, directory sizes and disk activity. Some tools may need to be installed.</p><pre>df -h
+du -sh /var/log
+iostat
+sudo apt install sysstat</pre>
+<h2>Practical Lab</h2>
+<p>Run these commands in your Ubuntu terminal. Read each command before executing it.</p>
+<pre>uptime
+free -h
+df -h
+ps aux --sort=-%mem | head
+ps aux --sort=-%cpu | head</pre>
+<h2>Interview Questions</h2>
+<ol><li>How do you check CPU usage?</li><li>What does load average mean?</li><li>How do you check RAM usage?</li><li>What is swap memory?</li><li>Which command displays filesystem usage?</li></ol>
+<h2>Lesson Summary</h2>
+<p>You have studied Linux Performance Monitoring. Practise the commands in a safe lab environment before using them on production systems.</p>
+<p><a href="../index.html">← Back to Linux Academy</a></p>
+</main>
+<footer>Linux Academy | Learn Linux Step by Step</footer>
+</body>
+</html>

@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux Academy | Learn Linux</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #263248;
+    line-height: 1.7;
+}
+
+header {
+    background: #101d35;
+    color: white;
+    padding: 30px 8%;
+}
+
+header h1 {
+    font-size: 30px;
+    color: #54c6eb;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+nav {
+    background: #172b4d;
+    padding: 15px 8%;
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #54c6eb;
+}
+
+.hero {
+    background: linear-gradient(120deg, #14294c, #0879a9);
+    color: white;
+    padding: 75px 8%;
+}
+
+.hero h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #54c6eb;
+    color: #10213b;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 45px 8%;
+}
+
+.container h2 {
+    color: #14294c;
+    margin-bottom: 15px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.stat {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.stat h3 {
+    font-size: 28px;
+    color: #0879a9;
+}
+
+.search {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd5e2;
+    border-radius: 7px;
+    margin: 20px 0;
+    font-size: 16px;
+}
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    border-left: 5px solid #0879a9;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.card h3 {
+    color: #14294c;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #596579;
+    font-size: 14px;
+}
+
+.tag {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #075985;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.planned {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.command {
+    background: #101d35;
+    color: #70e0a0;
+    padding: 15px;
+    border-radius: 7px;
+    margin: 12px 0;
+    overflow-x: auto;
+}
+
+footer {
+    background: #101d35;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+@media(max-width:600px) {
+    .hero h2 {
+        font-size: 29px;
+    }
+    nav {
+        gap: 14px;
+    }
+}
+</style>
+
+<style id="lesson-card-click-handler">
+#lessonList .card {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+#lessonList .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+#lessonList .card a {
+    text-decoration: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>🐧 Linux Academy</h1>
+    <p>Your journey from Linux beginner to system administrator</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#lessons">Lessons</a>
+    <a href="#commands">Commands</a>
+    <a href="#practice">Practice</a>
+</nav>
+
+<section class="hero" id="home">
+    <h2>Learn Linux From Zero to Advanced</h2>
+    <p>
+        Master Linux administration through practical lessons,
+        terminal commands, networking, security and DevOps.
+        Learn step by step and build real-world skills.
+    </p>
+    <a class="btn" href="#lessons">Start Learning</a>
+</section>
+
+<section class="container" id="about">
+    <h2>Welcome to Linux Academy</h2>
+    <p>
+        Linux Academy is a practical Linux learning platform.
+        This course covers Ubuntu Linux administration,
+        from basic terminal commands to advanced system
+        administration and DevOps automation.
+    </p>
+
+    <div class="stats">
+        <div class="stat">
+            <h3>20</h3>
+            <p>Total Lessons</p>
+        </div>
+        <div class="stat">
+            <h3>11</h3>
+            <p>Completed Lessons</p>
+        </div>
+        <div class="stat">
+            <h3>3</h3>
+            <p>Learning Modules</p>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="lessons">
+    <h2>Linux Learning Roadmap</h2>
+    <p>Follow the lessons in order, from fundamentals to advanced administration.</p>
+
+    <input class="search" id="search"
+        type="text" placeholder="Search Linux lessons...">
+
+    <div class="modules" id="lessonList">
+
+        <div class="card">
+            <h3><a href="lessons/linux-introduction.html">01. Introduction to Linux →</a></h3>
+            <span class="tag completed">Completed</span>
+            <p>What is Linux? Linux distributions, kernel, shell, terminal and Linux architecture.</p>
+        </div>
+
+        <div class="card">
+            <h3><a href="lessons/filesystem-navigation.html">02. Filesystem Navigation →</a></h3>
+            <span class="tag completed">Completed</span>
+            <p>pwd, ls, cd, mkdir, touch, cp, mv, rm, cat and Linux directory structure.</p>
+        </div>
+
+        <div class="card">
+            <h3><a href="lessons/users-permissions.html">03. Users and Permissions →</a></h3>
+            <span class="tag completed">Completed</span>
+            <p>Users, groups, useradd, usermod, passwd, chmod, chown, sudo and file permissions.</p>
+        </div>
+
+        <div class="card">
+            <h3>04. Package Management</h3>
+            <span class="tag completed">Completed</span>
+            <p>APT, DPKG, installing, updating, removing and managing Linux packages.</p>
+        </div>
+
+        <div class="card">
+            <h3>05. Processes and Services</h3>
+            <span class="tag completed">Completed</span>
+            <p>ps, top, htop, kill, systemctl, service and Linux process management.</p>
+        </div>
+
+        <div class="card">
+            <h3>06. Disk and Storage</h3>
+            <span class="tag completed">Completed</span>
+            <p>df, du, lsblk, mount, umount and Linux storage fundamentals.</p>
+        </div>
+
+        <div class="card">
+            <h3>07. Linux Networking</h3>
+            <span class="tag completed">Completed</span>
+            <p>IP addresses, interfaces, routes, DNS, ping, ip, hostname and network configuration.</p>
+        </div>
+
+        <div class="card">
+            <h3>08. SSH Administration</h3>
+            <span class="tag completed">Completed</span>
+            <p>OpenSSH server, SSH connections, remote Linux administration and configuration.</p>
+        </div>
+
+        <div class="card">
+            <h3>09. SSH Keys</h3>
+            <span class="tag completed">Completed</span>
+            <p>SSH key generation, public and private keys, authorized_keys and key authentication.</p>
+        </div>
+
+        <div class="card">
+            <h3>10. SSH Security</h3>
+            <span class="tag completed">Completed</span>
+            <p>SSH configuration, authentication security and protecting remote access.</p>
+        </div>
+
+        <div class="card">
+            <h3>11. UFW Firewall</h3>
+            <span class="tag completed">Completed</span>
+            <p>Firewall fundamentals, ufw enable, disable, allow, deny, status and firewall rules.</p>
+        </div>
+
+        <div class="card">
+            <h3>12. Network Troubleshooting</h3>
+            <span class="tag planned">In Progress</span>
+            <p>curl, HTTP headers, redirects, netcat, nc -vz, traceroute, tcpdump and mtr.</p>
+        </div>
+
+        <div class="card">
+            <h3>13. Logs and Troubleshooting</h3>
+            <span class="tag planned">Planned</span>
+            <p>journalctl, /var/log, system logs, service failures and system troubleshooting.</p>
+        </div>
+
+        <div class="card">
+            <h3>14. Backup and Recovery</h3>
+            <span class="tag planned">Planned</span>
+            <p>tar, compression, backup strategies, recovery and restoring files.</p>
+        </div>
+
+        <div class="card">
+            <h3>15. Partitioning and LVM</h3>
+            <span class="tag planned">Planned</span>
+            <p>Partitions, filesystems, fdisk, parted, physical volumes, volume groups and logical volumes.</p>
+        </div>
+
+        <div class="card">
+            <h3>16. Cron Jobs</h3>
+            <span class="tag planned">Planned</span>
+            <p>crontab, scheduled tasks, automation and recurring Linux jobs.</p>
+        </div>
+
+        <div class="card">
+            <h3>17. Kernel and Boot Process</h3>
+            <span class="tag planned">Planned</span>
+            <p>Linux kernel, GRUB, boot sequence, systemd targets and startup troubleshooting.</p>
+        </div>
+
+        <div class="card">
+            <h3>18. Performance Monitoring</h3>
+            <span class="tag planned">Planned</span>
+            <p>CPU, memory, disk, uptime, monitoring tools and performance troubleshooting.</p>
+        </div>
+
+        <div class="card">
+            <h3>19. Advanced Administration</h3>
+            <span class="tag planned">Planned</span>
+            <p>System administration, security, automation and production server management.</p>
+        </div>
+
+        <div class="card">
+            <h3>20. Linux Automation for DevOps</h3>
+            <span class="tag planned">Planned</span>
+            <p>Bash scripting, automation, Ansible fundamentals and Linux DevOps workflows.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="container" id="commands">
+    <h2>Linux Command Quick Reference</h2>
+    <p>Some essential commands from our Linux lessons.</p>
+
+    <div class="command">
+        pwd<br>
+        # Display current directory
+    </div>
+
+    <div class="command">
+        ls -l<br>
+        # List files with permissions
+    </div>
+
+    <div class="command">
+        sudo apt update<br>
+        # Update package information
+    </div>
+
+    <div class="command">
+        systemctl status ssh<br>
+        # Check SSH service status
+    </div>
+
+    <div class="command">
+        ip addr<br>
+        # Display network interfaces and IP addresses
+    </div>
+
+    <div class="command">
+        sudo ufw status<br>
+        # Check firewall status
+    </div>
+</section>
+
+<section class="container" id="practice">
+    <h2>Practice Makes You a Linux Administrator</h2>
+    <p>Don't just memorize commands. Open your Linux terminal and practise them.</p>
+
+    <div class="card">
+        <h3>Beginner Practice</h3>
+        <p>1. Find your current directory.</p>
+        <p>2. Create a directory called linux-lab.</p>
+        <p>3. Create a file called practice.txt.</p>
+        <p>4. Display the file contents.</p>
+        <p>5. Check your Linux username.</p>
+
+        <div class="command">
+            mkdir linux-lab<br>
+            cd linux-lab<br>
+            touch practice.txt<br>
+            whoami
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h3>🐧 Linux Academy</h3>
+    <p>Learn Linux. Practise Linux. Become a Linux Administrator.</p>
+    <p>Hosted with Apache Web Server on Ubuntu Linux.</p>
+    <p>© 2026 Linux Academy</p>
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const cards = document.querySelectorAll(".card");
+
+search.addEventListener("input", function () {
+    const value = this.value.toLowerCase();
+
+    cards.forEach(card => {
+        card.style.display =
+            card.innerText.toLowerCase().includes(value)
+            ? "block" : "none";
+    });
+});
+</script>
+
+
+<section id="complete-linux-course" style="max-width:900px;margin:30px auto;padding:25px;background:#fff;border-radius:10px">
+<h2>Complete Linux Course – All 20 Lessons</h2>
+<p>Choose a lesson to study theory, commands, practical labs and interview questions.</p>
+<ol><li><a href="lessons/linux-introduction.html">01. Introduction to Linux</a></li>
+<li><a href="lessons/filesystem-navigation.html">02. Filesystem Navigation</a></li>
+<li><a href="lessons/users-permissions.html">03. Users and Permissions</a></li>
+<li><a href="lessons/package-management.html">04. Linux Package Management</a></li>
+<li><a href="lessons/processes-services.html">05. Linux Processes and Services</a></li>
+<li><a href="lessons/disk-storage.html">06. Linux Disk and Storage Management</a></li>
+<li><a href="lessons/linux-networking.html">07. Linux Networking</a></li>
+<li><a href="lessons/ssh-administration.html">08. SSH Administration</a></li>
+<li><a href="lessons/ssh-keys.html">09. SSH Key Authentication</a></li>
+<li><a href="lessons/ssh-security.html">10. SSH Security</a></li>
+<li><a href="lessons/ufw-firewall.html">11. UFW Firewall</a></li>
+<li><a href="lessons/network-troubleshooting.html">12. Linux Network Troubleshooting</a></li>
+<li><a href="lessons/logs-troubleshooting.html">13. Linux Logs and Troubleshooting</a></li>
+<li><a href="lessons/backup-recovery.html">14. Linux Backup and Recovery</a></li>
+<li><a href="lessons/partitioning-lvm.html">15. Linux Partitioning and LVM</a></li>
+<li><a href="lessons/cron-jobs.html">16. Linux Cron Jobs and Scheduling</a></li>
+<li><a href="lessons/kernel-boot-process.html">17. Linux Kernel and Boot Process</a></li>
+<li><a href="lessons/performance-monitoring.html">18. Linux Performance Monitoring</a></li>
+<li><a href="lessons/advanced-administration.html">19. Advanced Linux Administration</a></li>
+<li><a href="lessons/linux-automation.html">20. Linux Automation for DevOps</a></li></ol>
+</section>
+
+
+<script id="lesson-card-click-handler">
+document.addEventListener("DOMContentLoaded", function () {
+    const cards = document.querySelectorAll("#lessonList .card");
+
+    cards.forEach(function (card) {
+        card.addEventListener("click", function (event) {
+            if (event.target.closest("a")) return;
+
+            const link = card.querySelector("h3 a") ||
+                         card.querySelector("a");
+
+            if (link) {
+                window.location.href = link.href;
+                return;
+            }
+
+            const heading = card.querySelector("h3");
+            if (!heading) return;
+
+            const match = heading.textContent.match(/^\s*(\d+)/);
+            if (!match) return;
+
+            const lessonNumber = Number(match[1]);
+            const courseLinks = document.querySelectorAll(
+                "#complete-linux-course a"
+            );
+
+            const target = courseLinks[lessonNumber - 1];
+            if (target) window.location.href = target.href;
+        });
+    });
+});
+</script>
+
+</body>
+</html>
+
