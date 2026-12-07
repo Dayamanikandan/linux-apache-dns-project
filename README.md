@@ -53,3 +53,6 @@ nslookup -type=A linuxacademy.test 127.0.0.1
 
 ## Note
 This is a local networking and web-hosting lab. The website and DNS configuration are not publicly accessible by default.
+## Project Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the project architecture diagram.
