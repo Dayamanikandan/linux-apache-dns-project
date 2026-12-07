@@ -1,3 +1,6 @@
+# Project Architecture
+
+```mermaid
 flowchart TD
     A[Laptop Browser]
     B[Android Phone]
@@ -14,6 +17,5 @@ flowchart TD
     D -->|Forward to WSL port 8081| E
     E --> F
     F --> G
-
     E -->|DNS query| H
     H -->|linuxacademy.test| E
